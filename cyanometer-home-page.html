@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyanometer Home Page</title>
+    <style>
+       body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    overflow: hidden;
+    font-family: "Didot", "Bodoni MT", serif;
+  }
+
+  h1 {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 80px;
+    letter-spacing: 2px;
+  }
+
+  .container {
+    position: relative;
+    width: 100vw;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .block {
+    position: absolute;
+    transition: transform 0.4s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+
+  .block:hover {
+    box-shadow: 0 0 20px rgba(0,0,0,0.25);
+  }
+
+  .arrow {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #cce0ff;
+    color: #1a73e8;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .arrow:hover {
+    background: #b3d1ff;
+  } 
+    </style>
+</head>
+
+<body>
+     <h1>Cyanometer</h1>
+  <div class="container" id="container">
+    <!-- 11 overlapping rectangles -->
+    <a href="page-1.html" class="block" style="width:380px;height:160px;background:#9abcb2;transform:rotate(-10deg) translate(0px,20px);"></a>
+    <a href="page-2.html" class="block" style="width:300px;height:150px;background:#d8b28c;transform:rotate(35deg) translate(-20px,0px);"></a>
+    <a href="page-3.html" class="block" style="width:340px;height:180px;background:#244d86;transform:rotate(-20deg) translate(0,10px);"></a>
+    <a href="page-4.html" class="block" style="width:330px;height:150px;background:#e4cfb0;transform:rotate(8deg) translate(0,-15px);"></a>
+    <a href="page-5.html" class="block" style="width:360px;height:160px;background:#cfd2d8;transform:rotate(18deg) translate(0,0);"></a>
+    <a href="page-6.html" class="block" style="width:280px;height:130px;background:#7a7670;transform:rotate(-32deg) translate(-10px,0px);"></a>
+    <a href="page-7.html" class="block" style="width:250px;height:140px;background:#dec2c0;transform:rotate(40deg) translate(0,20px);"></a>
+    <a href="page-8.html" class="block" style="width:200px;height:120px;background:#b3c9f3;transform:rotate(-8deg) translate(0,10px);"></a>
+    <a href="page-9.html" class="block" style="width:230px;height:130px;background:#f3b86a;transform:rotate(90deg) translate(0,0);"></a>
+    <a href="page-10.html" class="block" style="width:320px;height:140px;background:#7aadff;transform:rotate(-55deg) translate(0,0);"></a>
+    <a href="page-11.html" class="block" style="width:360px;height:150px;background:#ff7c35;transform:rotate(60deg) translate(0,10px);"></a>
+
+    <!-- Right arrow -->
+    <div class="arrow" id="arrow">➜</div>
+  </div>
+
+<script>
+  const blocks = Array.from(document.querySelectorAll(".block"));
+  const arrow = document.getElementById("arrow");
+
+  // Initial z-index order
+  blocks.forEach((b, i) => (b.style.zIndex = i));
+
+  arrow.addEventListener("click", () => {
+    const first = blocks.shift();
+    blocks.push(first);
+    blocks.forEach((b, i) => (b.style.zIndex = i));
+  });
+</script> 
+</body>
+</html>
